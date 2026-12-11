@@ -73,7 +73,9 @@ Vector3D Emisor::generateRandomPositionInRadius(float r)
 	float randomSin = randomDistribution(-1, 1);
 	float randomCos = randomDistribution(-1, 1);
 
-	Vector3 randomPoint(randomCos * r, 0, randomSin * r);
+	Vector3D randomVector(randomSin, 0, randomCos);
+
+	Vector3D randomPoint = randomVector.normalize() * r;
 	return randomPoint;
 }
 

@@ -24,7 +24,10 @@ Particle::Particle(Vector3D Pos, Vector3D vel, Vector3D grav , float mass, float
 	_pose = physx::PxTransform(Pos);
 	_ac = { 0.0f,.0f,.0f };
 	damping = .98f;
-	_w = 1 / _m;
+
+	if (_m != 0)
+		_w = 1 / _m;
+	else _w = 100000;
 	buildShape(_size);
 }
 
@@ -61,8 +64,6 @@ void Particle::integrateSemiImplicitEuler(double t)
 
 void Particle::integrateVerlet(double t)
 {
- 	calculateForces(t);
-	recalculateAC();
 	if (initialCalc)
 	{
 		initialCalc = false;
@@ -71,6 +72,8 @@ void Particle::integrateVerlet(double t)
 	}
 	else
 	{
+ 		calculateForces(t);
+		recalculateAC();
 		physx::PxTransform previousP = _pose;
 		_pose.p = 2 * previousP.p - lastPoseVerlet.p + (_ac * (t * t));
 		lastPoseVerlet = previousP;

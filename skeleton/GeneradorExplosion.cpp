@@ -4,9 +4,10 @@
 Vector3D GeneradorExplosion::calculateForce(Particle* p , float dt)
 {
     Vector3D vCentroPos = p->getPos() - _center;
-    if (vCentroPos.magnitude() < _radioExplosion)
+    float m = vCentroPos.magnitude();
+    if (m < _radioExplosion)
     {
-        return vCentroPos * (_K / (vCentroPos.magnitude() * vCentroPos.magnitude())) * std::exp(-_tExplosion / _cteTE);
+        return vCentroPos * (_K / (m * m)) * std::exp(-_tExplosion / _cteTE);
     }
     else
     {

@@ -25,7 +25,7 @@ public:
             Vector3 camPos = GetCamera()->getTransform().p;
             Vector3 camDir = GetCamera()->getDir().getNormalized();
             float vel = 200;
-            Proyectil* p = new Proyectil(camPos, camDir * vel, 1, { .0f , 0 , 0.0f } , 10 , Particle::CUBO , 1.0f , {1,1,1,1.0f},false);
+            Proyectil* p = new Proyectil(camPos, camDir * vel, 10, { .0f , 0 , 0.0f } , 10 , Particle::CUBO , 1.0f , {1,1,1,1.0f},false);
             p->addForceGen(g);
             vProy.push_back(p);
         }

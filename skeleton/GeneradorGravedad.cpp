@@ -3,5 +3,5 @@
 
 Vector3D GeneradorGravedad::calculateForce(Particle* p, float dt)
 {
-	return _gravedad;
+	return _gravedad * p->getMass();
 }
