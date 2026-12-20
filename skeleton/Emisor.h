@@ -20,7 +20,8 @@ public:
 protected:
 
 	std::mt19937 rd;
-	
+	std::mt19937 _gen;
+
 	Vector3D _pos;
 	Vector3D _dirEmision; //Debe estar normalizado para multiplicarlo por la velocidad
 	float _tasaGeneracion;
@@ -79,6 +80,7 @@ public:
 		_canReduceSize(canReduceSize),
 		_randomColor(randColors)
 	{
+		_gen = std::mt19937(rd());
 	};
 	
 	void update(float dt);

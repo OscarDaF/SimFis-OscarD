@@ -107,21 +107,20 @@ std::pair<Vector3D, Vector3D> Emisor::generatePosAndDirection()
 
 float Emisor::randomDistribution(float limInf, float limSup)
 {
-	std::mt19937 gen(rd());
 
 	float rNum;
 
 	if (_emDistribucion == Distribution::UNIFORME)
 	{
 		std::uniform_real_distribution<double> dist(limInf, limSup);//LIMITES
-		rNum = dist(gen);
+		rNum = dist(_gen);
 	}
 	else if (_emDistribucion == Distribution::GAUSSIANA)
 	{
 		float media = (limSup + limInf) / 2.0f;
 		float dT = (limSup - limInf)/ 6.0f;
 		std::normal_distribution<float> dist(media, dT); //MEDIANA , DESVIACIÓN TÍPICA
-		rNum = dist(gen);
+		rNum = dist(_gen);
 
 	}
 	return rNum;
@@ -129,26 +128,23 @@ float Emisor::randomDistribution(float limInf, float limSup)
 
 Particle::FORMA Emisor::randomForma()
 {
-	std::mt19937 gen(rd());
 
 	std::uniform_int_distribution<> dist(Particle::ESFERA, Particle::RANDOM -1);//LIMITES
-	return static_cast<Particle::FORMA>( dist(gen));
+	return static_cast<Particle::FORMA>( dist(_gen));
 }
 
 
 float Emisor::distUniforme()
 {
-	std::mt19937 gen (rd());
 	std::uniform_real_distribution<double> dist(-0.5f,0.5f); //LIMITES
 
-	return(dist(gen));
+	return(dist(_gen));
 }
 
 float Emisor::distGaussiana()
 {
-	std::mt19937 gen(rd());
 	std::normal_distribution<float> dist(0.0f , 1.0f); //MEDIANA , DESVIACIÓN TÍPICA
-	return dist(gen);
+	return dist(_gen);
 }
 
 void Emisor::update(float dt)
