@@ -43,7 +43,7 @@ Particle* Emisor::generarParticula()
 	return (p);
 }
 
-// Métodos para cambiar los atributos del cono imaginario donde genero las particulas
+// Métodos para cambiar los atributos del cono imaginario donde genero las particulas1
 void Emisor::setOriginConeRadius(float r)
 {
 	_emCono._rOrigen = r;

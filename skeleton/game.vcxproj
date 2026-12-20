@@ -269,6 +269,7 @@
     <ClCompile Include="GeneradorExplosion.cpp" />
     <ClCompile Include="GeneradorGravedad.cpp" />
     <ClCompile Include="GeneradorGravitatorioReal.cpp" />
+    <ClCompile Include="GeneradorMuelle.cpp" />
     <ClCompile Include="GeneradorTorbellino.cpp" />
     <ClCompile Include="GeneradorViento.cpp" />
     <ClCompile Include="main.cpp" />
@@ -276,6 +277,7 @@
     <ClCompile Include="P1S_Scene.cpp" />
     <ClCompile Include="P2S_Scene.cpp" />
     <ClCompile Include="P3S_Scene.cpp" />
+    <ClCompile Include="P4S_Scene.cpp" />
     <ClCompile Include="Particle.cpp" />
     <ClCompile Include="PDEMO_Scene.cpp" />
     <ClCompile Include="Planetoide.cpp" />
@@ -300,12 +302,14 @@
     <ClInclude Include="GeneradorFuerza.h" />
     <ClInclude Include="GeneradorGravedad.h" />
     <ClInclude Include="GeneradorGravitatorioReal.h" />
+    <ClInclude Include="GeneradorMuelle.h" />
     <ClInclude Include="GeneradorTorbellino.h" />
     <ClInclude Include="GeneradorViento.h" />
     <ClInclude Include="P0S_Scene.h" />
     <ClInclude Include="P1S_Scene.h" />
     <ClInclude Include="P2S_Scene.h" />
     <ClInclude Include="P3S_Scene.h" />
+    <ClInclude Include="P4S_Scene.h" />
     <ClInclude Include="Particle.h" />
     <ClInclude Include="PDEMO_Scene.h" />
     <ClInclude Include="Planetoide.h" />
