@@ -33,6 +33,7 @@
     <ClCompile Include="GeneradorGravitatorioReal.cpp" />
     <ClCompile Include="P4S_Scene.cpp" />
     <ClCompile Include="GeneradorMuelle.cpp" />
+    <ClCompile Include="GenMuelleAnclado.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -69,6 +70,7 @@
     <ClInclude Include="GeneradorGravitatorioReal.h" />
     <ClInclude Include="P4S_Scene.h" />
     <ClInclude Include="GeneradorMuelle.h" />
+    <ClInclude Include="GenMuelleAnclado.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

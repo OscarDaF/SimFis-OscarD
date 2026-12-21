@@ -16,8 +16,9 @@ public:
     void cleanup() override;
 
 private:
+    Particle* p1;
+    Particle* p2;
 
-    SistemaParticulas* sist;
-    Particle* p;
+    Particle* p3;
 };
 

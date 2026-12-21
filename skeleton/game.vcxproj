@@ -272,6 +272,7 @@
     <ClCompile Include="GeneradorMuelle.cpp" />
     <ClCompile Include="GeneradorTorbellino.cpp" />
     <ClCompile Include="GeneradorViento.cpp" />
+    <ClCompile Include="GenMuelleAnclado.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="P0S_Scene.cpp" />
     <ClCompile Include="P1S_Scene.cpp" />
@@ -305,6 +306,7 @@
     <ClInclude Include="GeneradorMuelle.h" />
     <ClInclude Include="GeneradorTorbellino.h" />
     <ClInclude Include="GeneradorViento.h" />
+    <ClInclude Include="GenMuelleAnclado.h" />
     <ClInclude Include="P0S_Scene.h" />
     <ClInclude Include="P1S_Scene.h" />
     <ClInclude Include="P2S_Scene.h" />
