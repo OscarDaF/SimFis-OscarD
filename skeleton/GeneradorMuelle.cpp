@@ -15,3 +15,13 @@ Vector3D GeneradorMuelle::calculateForce(Particle* p, float dt)
 
 	return force;
 }
+
+void GeneradorMuelle::update(float dt)
+{
+	GeneradorFuerza::update(dt);
+}
+
+GeneradorMuelle::~GeneradorMuelle()
+{
+	_other = nullptr;
+}

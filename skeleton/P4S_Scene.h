@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Scene.h"
+#include "SistemaParticulas.h"
 
 class P4S_Scene : public Scene {
 public:
@@ -15,5 +16,8 @@ public:
     void cleanup() override;
 
 private:
+
+    SistemaParticulas* sist;
+    Particle* p;
 };
 
