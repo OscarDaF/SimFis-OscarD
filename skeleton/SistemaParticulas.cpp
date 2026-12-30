@@ -38,12 +38,18 @@ void SistemaParticulas::update(float dt)
 	{
 		if (p)
 		{
-
+			p->calculateForces(dt);
+		}
+	}
+	for (auto& p : _particulas)
+	{
+		if (p)
+		{
 			p->update(dt);
 			p->integrateVerlet(dt);
 			if (p->getTiempoDeVida() <= 0)
 			{
-				
+
 				delete p;
 				p = nullptr;
 			}

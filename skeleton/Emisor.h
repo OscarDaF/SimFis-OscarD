@@ -123,8 +123,6 @@ public:
 
 	//Input
 	void keyPress(unsigned char key, const physx::PxTransform& camera) {
-		for (auto genf : _emFuerzasAplicadas)
-			genf->keyPress(key, camera);
 	}
 
 };

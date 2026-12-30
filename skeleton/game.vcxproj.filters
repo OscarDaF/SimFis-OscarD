@@ -34,6 +34,7 @@
     <ClCompile Include="P4S_Scene.cpp" />
     <ClCompile Include="GeneradorMuelle.cpp" />
     <ClCompile Include="GenMuelleAnclado.cpp" />
+    <ClCompile Include="GenGomaElastica.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -71,6 +72,7 @@
     <ClInclude Include="P4S_Scene.h" />
     <ClInclude Include="GeneradorMuelle.h" />
     <ClInclude Include="GenMuelleAnclado.h" />
+    <ClInclude Include="GenGomaElastica.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

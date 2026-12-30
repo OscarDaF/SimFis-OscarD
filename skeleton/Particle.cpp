@@ -44,8 +44,6 @@ Particle::~Particle()
 
 void Particle::integrateEuler(double t)
 {
-	calculateForces(t);
-	recalculateAC();
 	physx::PxTransform previousP = _pose;
 	_pose.p = previousP.p + (_vel * t);
 	Vector3 previousV = _vel;
@@ -55,8 +53,6 @@ void Particle::integrateEuler(double t)
 
 void Particle::integrateSemiImplicitEuler(double t)
 {
-	calculateForces(t);
-	recalculateAC();
 	_vel = _vel + (_ac*t);
 	_vel = _vel * pow(damping , t);
 	_pose.p = _pose.p + (_vel * t);
@@ -72,8 +68,6 @@ void Particle::integrateVerlet(double t)
 	}
 	else
 	{
- 		calculateForces(t);
-		recalculateAC();
 		physx::PxTransform previousP = _pose;
 		_pose.p = 2 * previousP.p - lastPoseVerlet.p + (_ac * (t * t));
 		lastPoseVerlet = previousP;
@@ -96,6 +90,7 @@ void Particle::calculateForces(float dt)
 			_acumuladorF += force->calculateForce(this , dt);
 		}
 	}
+	recalculateAC();
 }
 
 void Particle::recalculateAC()

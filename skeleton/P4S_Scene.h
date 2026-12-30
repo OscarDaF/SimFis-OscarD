@@ -16,9 +16,8 @@ public:
     void cleanup() override;
 
 private:
-    Particle* p1;
-    Particle* p2;
 
-    Particle* p3;
+    std::vector<Particle*> _particulasP4;
+
 };
 

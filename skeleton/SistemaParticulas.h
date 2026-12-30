@@ -16,6 +16,7 @@ private:
 	Vector3D pos;
 	std::vector<Particle*> _particulas;
 	std::vector<Emisor*> _emisores;
+	std::vector<GeneradorFuerza*> _genFuersas;
 
 	bool generate;
 public:
@@ -23,6 +24,7 @@ public:
 	SistemaParticulas();
 	~SistemaParticulas();
 
+	void attachGenerador(GeneradorFuerza* generador);
 	void attachEmisor(Emisor* copiaEmisor);
 	void update(float dt);
 	void switcGenerator();
@@ -32,6 +34,8 @@ public:
 		{
 			switcGenerator();
 		}
+		for (auto gen : _genFuersas)
+			gen->keyPress(key, camera);
 		for (auto em : _emisores)
 			em->keyPress(key, camera);
 	}
