@@ -39,9 +39,9 @@ void P4S_Scene::init()
 	//2 Particulas unidas por una goma elástica
 
 	Particle* pGoma1 = new Particle(Vector3D{ 30 , 25 , 0 }, Vector3{ 0,0,0 }, Vector3D{ 0,0,0 }, 5, 100, Particle::ESFERA, 1, Vector4{ 255.0f,0.0f,0.0f,255.0f }, false);
-	Particle* pGoma2 = new Particle(Vector3D{ 45 , 25 , 0 }, Vector3{ 0,0,0 }, Vector3D{ 0,0,0 }, 5, 100, Particle::ESFERA, 1, Vector4{ 255.0f,0.0f,0.0f,255.0f }, false);
-	GenGomaElastica* goma1 = new GenGomaElastica(5, 10, pGoma2);
-	GenGomaElastica* goma2 = new GenGomaElastica(5, 10, pGoma1);
+	Particle* pGoma2 = new Particle(Vector3D{ 46 , 25 , 0 }, Vector3{ 0,0,0 }, Vector3D{ 0,0,0 }, 5, 100, Particle::ESFERA, 1, Vector4{ 255.0f,0.0f,0.0f,255.0f }, false);
+	GenGomaElastica* goma1 = new GenGomaElastica(1, 15, pGoma2);
+	GenGomaElastica* goma2 = new GenGomaElastica(1, 15, pGoma1);
 
 	pGoma1->addForceGen(goma1);
 	pGoma2->addForceGen(goma2);

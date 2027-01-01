@@ -35,6 +35,7 @@
     <ClCompile Include="GeneradorMuelle.cpp" />
     <ClCompile Include="GenMuelleAnclado.cpp" />
     <ClCompile Include="GenGomaElastica.cpp" />
+    <ClCompile Include="GenFlotacion.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -73,6 +74,7 @@
     <ClInclude Include="GeneradorMuelle.h" />
     <ClInclude Include="GenMuelleAnclado.h" />
     <ClInclude Include="GenGomaElastica.h" />
+    <ClInclude Include="GenFlotacion.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

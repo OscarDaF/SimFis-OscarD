@@ -42,6 +42,7 @@ protected:
 	Vector4 _color;
 	Vector4 _secColor;
 	FORMA _shape;
+	Vector3D _scale;
 	float _size;
 
 public:
