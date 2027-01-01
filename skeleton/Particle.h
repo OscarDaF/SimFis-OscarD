@@ -43,12 +43,12 @@ protected:
 	Vector4 _secColor;
 	FORMA _shape;
 	Vector3D _scale;
-	float _size;
 
 public:
 	Particle();
 	Particle(Vector3D Pos , Vector3D vel , Vector3D grav , float tVida);
 	Particle(Vector3D Pos , Vector3D vel , Vector3D grav , float mass, float tVida , FORMA shape, float size, Vector4 color , bool redSize);
+	Particle(Vector3D Pos , Vector3D vel , Vector3D grav , float mass, float tVida , FORMA shape, Vector3D scale, Vector4 color , bool redSize);
 	~Particle();
 
 	//MÉTODOS DE INTEGRACIÓN
@@ -71,6 +71,6 @@ public:
 
 private:
 	void resize();
-	void buildShape(float size);
+	void buildShape(Vector3D scale);
 };
 

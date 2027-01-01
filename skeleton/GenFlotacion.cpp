@@ -2,7 +2,7 @@
 #include "Particle.h"
 GenFlotacion::GenFlotacion(float h, float vol, float dens) : _h(h), _vol(vol), _densidad(dens) 
 {
-
+    superficieLiquido = new Particle({ 0,h,0 }, { 0,0,0 }, { 0,0,0 }, 1, 100, Particle::CUBO, { 100 , 1 , 100 }, Vector4{ 0,0,255,1 }, false);
 }
 
 Vector3D GenFlotacion::calculateForce(Particle* p, float dt)

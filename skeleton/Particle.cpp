@@ -19,7 +19,7 @@ Particle::Particle(Vector3D Pos, Vector3D vel , Vector3D grav , float tVida) :
 }
 
 Particle::Particle(Vector3D Pos, Vector3D vel, Vector3D grav , float mass, float tVida, FORMA shape , float size , Vector4 color , bool redSize = false)
-	: _vel(vel), initialCalc(true), _gravedad(grav), _tVida(tVida) , _m (mass), _shape(shape), _size(size), _color(color), _tVidaAct(tVida), _canReduceSize(redSize)
+	: _vel(vel), initialCalc(true), _gravedad(grav), _tVida(tVida) , _m (mass), _shape(shape), _scale({size , size , size}), _color(color), _tVidaAct(tVida), _canReduceSize(redSize)
 {
 	_pose = physx::PxTransform(Pos);
 	_ac = { 0.0f,.0f,.0f };
@@ -28,7 +28,21 @@ Particle::Particle(Vector3D Pos, Vector3D vel, Vector3D grav , float mass, float
 	if (_m != 0)
 		_w = 1 / _m;
 	else _w = 100000;
-	buildShape(_size);
+	buildShape(_scale);
+}
+
+Particle::Particle(Vector3D Pos, Vector3D vel, Vector3D grav, float mass, float tVida, FORMA shape, Vector3D scale, Vector4 color, bool redSize)
+	: _vel(vel), initialCalc(true), _gravedad(grav), _tVida(tVida), _m(mass), _shape(shape), _scale(scale), _color(color), _tVidaAct(tVida), _canReduceSize(redSize)
+
+{
+	_pose = physx::PxTransform(Pos);
+	_ac = { 0.0f,.0f,.0f };
+	damping = .98f;
+
+	if (_m != 0)
+		_w = 1 / _m;
+	else _w = 100000;
+	buildShape(_scale);
 }
 
 
@@ -104,25 +118,25 @@ void Particle::resize()
 	if (_tVidaAct > 0)
 	{
 		renderItem->release();
-		float nSize = (_tVidaAct * _size) / _tVida;
-		buildShape(nSize);
+		Vector3D nScale = (_scale * _tVidaAct) * (1 / _tVida);
+		buildShape(nScale);
 	}
 }
 
-void Particle::buildShape(float size)
+void Particle::buildShape(Vector3D scale)
 {
 
 	physx::PxShape* partShape;
 	switch (_shape)
 	{
 	case Particle::ESFERA:
-		partShape = CreateShape(physx::PxSphereGeometry(size));
+		partShape = CreateShape(physx::PxSphereGeometry(scale.x));
 		break;
 	case Particle::CUBO:
-		partShape = CreateShape(physx::PxBoxGeometry(size, size, size));
+		partShape = CreateShape(physx::PxBoxGeometry(scale));
 		break;
 	case Particle::CAPSULE:
-		partShape = CreateShape(physx::PxCapsuleGeometry(size, size));
+		partShape = CreateShape(physx::PxCapsuleGeometry(scale.x, scale.y));
 	default:
 		break;
 	}

@@ -6,7 +6,7 @@
 #include "GeneradorGravedad.h"
 #include "GenMuelleAnclado.h"
 #include "GenGomaElastica.h"
-
+#include "GenFlotacion.h"
 
 void P4S_Scene::init()
 {
@@ -48,6 +48,16 @@ void P4S_Scene::init()
 
 	_particulasP4.push_back(pGoma1);
 	_particulasP4.push_back(pGoma2);
+
+	//Flotacion
+
+	Particle* pFlotacion = new Particle(Vector3D{ 60 , 10 ,0 }, { 0,0,0 }, { 0,0,0 }, 100, 100, Particle::CUBO, 5, { 1,1,1,1 }, false);
+	GenFlotacion* f = new GenFlotacion(10, 100, 10);
+
+	pFlotacion->addForceGen(gravGen);
+	pFlotacion->addForceGen(f);
+	
+	_particulasP4.push_back(pFlotacion);
 
 	 
 }
