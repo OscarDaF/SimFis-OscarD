@@ -31,6 +31,9 @@
 #include <foundation/PxSimpleTypes.h>
 #include <PxPhysicsVersion.h> // <- Macros for PhysX version checking
 
+#include "Practica5/EscenaSolidosRigidos.h"
+#include "Practica5/EjerciciosCuaterniones.h"
+
 #define PVD_HOST "127.0.0.1" // IP localhost for PVD connection
 
 
@@ -53,6 +56,9 @@ PxPvd*                  gPvd        = NULL;
 PxDefaultCpuDispatcher*	gDispatcher = NULL;
 PxScene*				gScene      = NULL;
 ContactReportCallback gContactReportCallback;
+
+EscenaSolidosRigidos gEscenaP5;
+EjerciciosCuaterniones gEjerciciosP5;
 
 // Global variables for physics timing. We use a fixed timestep for physics simulation, and accumulate time to determine when to step the physics simulation.
 double gPhysicsTimeAccumulator = 0.0;
@@ -101,6 +107,8 @@ void initPhysics(bool interactive)
 	sceneDesc.filterShader = contactReportFilterShader;
 	sceneDesc.simulationEventCallback = &gContactReportCallback;
 	gScene = gPhysics->createScene(sceneDesc);
+	gEscenaP5.init(gPhysics, gScene);
+	gEjerciciosP5.init(gPhysics, gScene);
 	// Registrar las prácticas/escenas del curso
 	SceneManager::instance().registerScene<EmptyScene>("EscenaVacia");
 	SceneManager::instance().registerScene<P0S_Scene>("Escena P0");
@@ -132,6 +140,7 @@ void stepPhysics(bool interactive, double t)
 	while (gPhysicsTimeAccumulator >= gFixedTimestep)
 	{
 		// simulate() arranca la simulación de forma asíncrona en el hilo de físicas
+		gEscenaP5.update(static_cast<float>(gFixedTimestep));
 		gScene->simulate(static_cast<PxReal>(gFixedTimestep));
 
 		// fetchResults(true) bloquea el hilo de renderizado hasta que la física termine.
@@ -150,6 +159,10 @@ void cleanupPhysics(bool interactive)
 	PX_UNUSED(interactive);
 	 
 	// Clean scene and dispatcher first to avoid memory leaks
+
+	gEscenaP5.cleanup();
+	gEjerciciosP5.cleanup();
+
 	if (gScene) {
 		gScene->release();
 		gScene = nullptr;
@@ -194,6 +207,9 @@ void keyPress(unsigned char key, const PxTransform& camera)
 {
 	PX_UNUSED(camera);
 
+	gEscenaP5.keyPress(key);
+	gEjerciciosP5.keyPress(key);
+	/*
 	if (key == '0')
 	{
 		SceneManager::instance().changeScene("Escena P0");
@@ -208,6 +224,7 @@ void keyPress(unsigned char key, const PxTransform& camera)
 		SceneManager::instance().changeScene("Escena P4");
 	else if (key == '9')
 		SceneManager::instance().changeScene("ESCENA DEMO");
+	*/
 
 	SceneManager::instance().keyPress(key, camera);
 }

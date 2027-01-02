@@ -45,12 +45,20 @@ void EscenaSolidosRigidos::keyPress(unsigned char key)
 		_activa = !_activa;
 		break;
 
-	case '1':
+	case 'G':
+	case 'g':
 		if (!_activa) break;
-			//_sistema->activarGravedad(true);
+			_sistema->activarGravedad(true);
 		break;
-
-
+	case 'V':
+	case 'v':
+		if (!_activa) break;
+		_sistema->activarViento(true);
+		break;
+	case 'T':
+	case 't':
+		_sistema->activarTorbellino(true);
+		break;
 	case '2':
 		if (!_activa) break;
 		_sistema->agregar(SistemaSolidoRigido::crearCajaDinamica(_physics, _scene, PxTransform(Vector3(0.0f, 20.0f, 0.0f)), Vector3(1.0f, 1.0f, 1.0f), 1.0f, Vector4(0.9f, 0.2f, 0.2f, 1.0f), 8.0f));
